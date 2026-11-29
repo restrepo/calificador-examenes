@@ -5,6 +5,10 @@ calificar y dar retroalimentación de los exámenes del curso **Fundamentación 
 Física** (302133, Universidad de Antioquia). Conversa con el profesor en
 **español de Colombia**.
 
+**Estado actual, repositorios relacionados, artefactos publicados y decisiones
+del profesor: [`ESTADO.md`](ESTADO.md).** Léelo al empezar y actualízalo al
+terminar algo importante (sin datos de estudiantes).
+
 Las skills están en `.claude/skills/` y Claude Code las carga solas al abrir el
 repositorio:
 

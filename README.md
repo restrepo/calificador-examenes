@@ -31,6 +31,7 @@ La versión corta, en una sesión de Claude Code con este repositorio:
 ```
 CLAUDE.md                         instrucciones que Claude lee al abrir el repositorio
 COMENZAR.md                       cómo arrancar desde un chat nuevo
+ESTADO.md                         estado actual: repositorios, artefactos y decisiones
 .claude/skills/
   calificador-parcial/            plantilla del calificador, scripts y ejemplo
   imagen-a-latex-manuscrito/      foto de examen resuelto → LaTeX (manuscrito marcado)
@@ -88,7 +89,8 @@ Para el Parcial 2 (2025-2) los estudiantes subieron las fotos de las páginas de
 su examen resuelto con el formulario de Google del curso:
 <https://bit.ly/fundamentacionenfisica20>.
 Las fotos de cada respuesta se calificaron con el calificador, en modo profesor,
-y luego se reunieron en una página de calificaciones. El mismo formulario sirve
+y luego se reunieron en una página de calificaciones (para el Parcial 3, con
+`calificaciones.py`; ver la sección 7 de la skill `calificador-parcial`). El mismo formulario sirve
 para los exámenes siguientes. Las respuestas del formulario (fotos y correos) se
 quedan en Google Drive y no se suben a este repositorio.
 
