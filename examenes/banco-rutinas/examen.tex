@@ -1,0 +1,192 @@
+% =====================================================================
+% Banco de problemas cortos de las rutinas del registro de metodologías:
+% E01 (unidades SI y potencias de diez) y E02 (justificación con principio,
+% condición y conclusión). Para quices semanales (ficha G01) con banco-examenes.
+% Copia de plantilla/examen.tex; los problemas llevan tags={rutinas}.
+%
+% (Plantilla de examen en formato xsim: banco de problemas y soluciones.)
+%
+% - Cada problema es un entorno exercise con su solution justo debajo:
+%     \begin{exercise}[ID=nombre, subtitle={Título}, tags={examen}, points=25]
+%   ID es único; subtitle, points y nuevapagina=true son opcionales.
+% - Se imprimen solo los problemas cuya etiqueta (tags) coincide con la de
+%   \xsimsetup{tags={...}} en el bloque «Selección del examen». Los que
+%   tienen otra etiqueta (por ejemplo, banco) quedan guardados sin imprimirse.
+% - Para el solucionario: \solucionestrue. También muestra lo que va dentro
+%   de \phantom (tablas que el estudiante completa).
+% - nuevapagina=true empieza el problema en una página nueva.
+% - Partes de un problema que no se preguntan: \begin{comment}...\end{comment}
+%   dentro del problema.
+% - La skill banco-examenes lista todos los problemas de los exámenes,
+%   arma el banco con soluciones y monta exámenes nuevos con problemas elegidos.
+% =====================================================================
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2cm]{geometry}
+\usepackage{siunitx}
+\usepackage{cancel}
+\usepackage{enumitem}
+\usepackage{sectsty}
+\usepackage{tikz}
+\usetikzlibrary{babel, patterns}
+
+% soluciones y banco de problemas
+                                  % para mostrar lo que va dentro de \phantom
+
+\pagestyle{empty}
+\sectionfont{\centering\large\bfseries}
+
+% --- xsim: problemas, soluciones y banco (bloque estándar del curso) ---
+% Cada problema es un entorno exercise con su solution justo debajo:
+%   \begin{exercise}[ID=..., subtitle={...}, tags={...}, points=..., nuevapagina=true]
+% Solo se imprimen los problemas cuya etiqueta está en \xsimsetup{tags=...};
+% los demás forman el banco. Las partes de un problema que no se preguntan
+% van en \begin{comment}...\end{comment} dentro del problema.
+\usepackage{enumitem}
+\usepackage{xsim}
+% xsim relee cada problema desde un archivo: con babel en español, < y > activos
+% rompen opciones de TikZ como >=stealth. Se desactivan esos dos atajos.
+\AtBeginDocument{\shorthandoff{<>}}
+% comment: partes que no se preguntan; se descartan (no usa el paquete comment,
+% que no funciona dentro de los problemas de xsim)
+\usepackage{environ}
+\NewEnviron{comment}{}
+\DeclareExerciseProperty{nuevapagina}
+\newif\ifmostrarpuntos \mostrarpuntostrue   % \mostrarpuntosfalse: no imprime «(25 puntos)»
+% Título del problema en negrita, con punto final salvo que termine en ? o !
+\ExplSyntaxOn
+\cs_new_protected:Npn \cursosubtitulo #1
+  {
+    \textbf{ #1
+      \str_case_e:nnF { \str_item:nn {#1} {-1} } { {?} {} {!} {} } {.}
+    }
+  }
+\cs_new_protected:Npn \cursosubtituloactual
+  { \GetExercisePropertyT {subtitle} { \cursosubtitulo {##1} ~ } }
+\ExplSyntaxOff
+% Cada problema se imprime como un ítem numerado de una lista, igual que con
+% \begin{enumerate}\item: las listas internas conservan sus etiquetas a), b)...
+\DeclareExerciseEnvironmentTemplate{parcial}
+  {\IfExercisePropertySetT{nuevapagina}{\clearpage}%
+   \begin{enumerate}[start=\GetExerciseProperty{counter}]
+   \item \cursosubtituloactual%
+   \ifmostrarpuntos\IfExercisePropertySetT{points}{\textit{(\GetExerciseProperty{points}~puntos)} }\fi
+   \ignorespaces}
+  {\end{enumerate}}
+\DeclareExerciseEnvironmentTemplate{parcial-sol}
+  {\begin{enumerate}\item[]\textbf{Solución: }\ignorespaces}
+  {\end{enumerate}\medskip}
+\xsimsetup{exercise/template = parcial, solution/template = parcial-sol}
+% --- fin xsim ---
+% === Selección del examen (cambie solo estas líneas) ===
+\xsimsetup{tags={rutinas}}   % se imprimen solo los problemas con esta etiqueta
+\newif\ifsoluciones
+\solucionesfalse   % \solucionestrue: solucionario (también muestra lo que va en \phantom)
+\ifsoluciones\xsimsetup{solution/print=true}\renewcommand{\phantom}[1]{#1}\fi
+\newif\ifindicaciones
+\indicacionestrue   % \indicacionesfalse: sin el recuadro de indicaciones (fichas E01 y E02 del registro de metodologías)
+% === fin selección ===
+
+\begin{document}
+
+\vspace*{-2cm}
+Nombre:$\underline{\hspace{8.5cm}}$ Identificación: \hrulefill
+
+\ifindicaciones
+\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Indicaciones.}
+\begin{itemize}[nosep, leftmargin=*]
+  \item Pase cada dato al SI antes de sustituir, con el prefijo escrito como potencia de diez: \mbox{$\qty{2.0}{\micro\coulomb} = \qty{2.0e-6}{\coulomb}$}.
+  \item Justifique las respuestas con el principio que usa, la condición en que aplica y la conclusión.
+  \item Las unidades se exigen solo en la respuesta final de cada apartado.
+  \item Escriba en el frente de las hojas; si continúa en otra página, escriba «continúa en la página N» y fotografíe todas las caras que usó.
+\end{itemize}}}
+\fi
+
+\quad
+
+% ===== E01 · Unidades SI y potencias de diez =====
+
+\begin{exercise}[ID=si-energia-placas, subtitle={Energía potencial con prefijos}, tags={rutinas}, points=10]
+Una esfera con carga $q=\qty{3.0}{\micro\coulomb}$ está a $y=\qty{15}{\centi\m}$ de la placa negativa, dentro de un campo eléctrico uniforme $E=\qty{4.0e3}{\N/\coulomb}$. Calcule su energía potencial eléctrica $U=qEy$. Escriba primero los datos en el SI.
+
+\vspace{3cm}
+\end{exercise}
+\begin{solution}
+Datos en el SI: $q=\qty{3.0e-6}{\coulomb}$, $y=\qty{0.15}{\m}$. Entonces
+\begin{equation*}
+  U = qEy = (\qty{3.0e-6}{\coulomb})(\qty{4.0e3}{\N/\coulomb})(\qty{0.15}{\m}) = \qty{1.8e-3}{\joule}\,.
+\end{equation*}
+Errores típicos: sin pasar $\unit{\micro\coulomb}$ a $\unit{\coulomb}$ se obtiene $\qty{1.8e3}{\joule}$; sin pasar $\unit{\centi\m}$ a $\unit{\m}$, $\qty{0.18}{\joule}$.
+\end{solution}
+
+\begin{exercise}[ID=si-foton, subtitle={Frecuencia y longitud de onda de un fotón}, tags={rutinas}, points=10]
+Un fotón tiene una energía de $\qty{2.25}{\eV}$. Con $h=\qty{4.136e-15}{\eV\s}$ y $c=\qty{3.00e8}{\m/\s}$, calcule su frecuencia y su longitud de onda en nanómetros. ¿De qué color es la luz?
+
+\vspace{3cm}
+\end{exercise}
+\begin{solution}
+\begin{gather*}
+  f = \frac{E}{h} = \frac{\qty{2.25}{\eV}}{\qty{4.136e-15}{\eV\s}} = \qty{5.44e14}{\hertz}\,,\\
+  \lambda = \frac{c}{f} = \frac{\qty{3.00e8}{\m/\s}}{\qty{5.44e14}{\hertz}} = \qty{5.51e-7}{\m} = \qty{551}{\nano\m}\,.
+\end{gather*}
+Es luz verde. Exponentes aparte: $10^{8}/10^{14} = 10^{-6}$ y $3.00/5.44 = 0.551$, así que $\lambda = 0.551\times10^{-6}\,\unit{\m}$; como $\qty{1}{\nano\m}=\qty{e-9}{\m}$, son $\qty{551}{\nano\m}$.
+\end{solution}
+
+\begin{exercise}[ID=si-solenoide-ma, subtitle={Solenoide con corriente en miliamperios}, tags={rutinas}, points=10]
+Un solenoide de $\qty{25}{\centi\m}$ de largo tiene $800$ vueltas y lleva una corriente de $\qty{350}{\milli\ampere}$. Calcule el campo magnético en su interior, $B=\mu_0 N I/L$, con $\mu_0=4\pi\times10^{-7}\,\unit{\tesla\m/\ampere}$. Dé el resultado en teslas y en militeslas.
+
+\vspace{3cm}
+\end{exercise}
+\begin{solution}
+Datos en el SI: $L=\qty{0.25}{\m}$, $I=\qty{0.350}{\ampere}$.
+\begin{equation*}
+  B = \frac{(4\pi\times10^{-7}\,\unit{\tesla\m/\ampere})(800)(\qty{0.350}{\ampere})}{\qty{0.25}{\m}} = \qty{1.4e-3}{\tesla} = \qty{1.4}{\milli\tesla}\,.
+\end{equation*}
+\end{solution}
+
+\begin{exercise}[ID=si-gota, subtitle={Masa de una gota}, tags={rutinas}, points=10]
+Una gota de agua esférica tiene $\qty{2.0}{\milli\m}$ de diámetro. Con una densidad de $\qty{1.0}{\g/\centi\m^3}$, calcule su masa en kilogramos.
+
+\vspace{3cm}
+\end{exercise}
+\begin{solution}
+Radio $r=\qty{1.0e-3}{\m}$ y densidad $\rho=\qty{1.0e3}{\kilo\g/\m^3}$ (el factor $\qty{1}{\centi\m}=\qty{e-2}{\m}$ va al cubo: $\qty{1}{\centi\m^3}=\qty{e-6}{\m^3}$).
+\begin{equation*}
+  V = \frac{4}{3}\pi r^{3} = \qty{4.2e-9}{\m^3}\,,
+  \qquad
+  m = \rho V = \qty{4.2e-6}{\kilo\g}\,.
+\end{equation*}
+\end{solution}
+
+% ===== E02 · Justificación con principio, condición y conclusión =====
+
+\begin{exercise}[ID=just-masa-campo, subtitle={¿Importa la masa en un campo eléctrico?}, tags={rutinas}, points=10]
+Una esfera cargada parte del reposo y se mueve sin fricción por una vía sobre una mesa horizontal, dentro de un campo eléctrico uniforme, hasta bajar una distancia $\Delta y$ en el sentido del campo. Se repite con una esfera del doble de masa y la misma carga. ¿Llega con la misma rapidez? Justifique con el principio, la condición en que aplica y la conclusión.
+
+\vspace{4cm}
+\end{exercise}
+\begin{solution}
+\emph{Principio:} conservación de la energía mecánica, $K+U$ constante, con $U=qEy$.
+\emph{Condición:} no hay fricción, la fuerza eléctrica es conservativa y el peso no hace trabajo porque la mesa es horizontal.
+\emph{Conclusión:} $qE\,\Delta y=\tfrac{1}{2}mv^{2}$, así que $v=\sqrt{2qE\,\Delta y/m}$: con el doble de masa la rapidez se divide por $\sqrt{2}$. La masa no se cancela porque la energía la entrega $qE$, que no depende de $m$.
+\end{solution}
+
+\begin{exercise}[ID=just-masa-rampa, subtitle={¿Importa la masa en una rampa?}, tags={rutinas}, points=10]
+Dos bloques de masas distintas se sueltan desde la misma altura y bajan por la misma rampa sin fricción. ¿Cuál llega más rápido al pie de la rampa? Justifique con el principio, la condición en que aplica y la conclusión, y compare con el problema de la esfera en el campo eléctrico.
+
+\vspace{4cm}
+\end{exercise}
+\begin{solution}
+\emph{Principio:} conservación de la energía mecánica, con $U=mgh$.
+\emph{Condición:} no hay fricción y la normal no hace trabajo.
+\emph{Conclusión:} $mgh=\tfrac{1}{2}mv^{2}$ da $v=\sqrt{2gh}$: llegan con la misma rapidez porque la masa se cancela. En el campo eléctrico no se cancela, porque la fuerza es $qE$ y no $mg$.
+\end{solution}
+
+\end{document}

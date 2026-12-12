@@ -95,6 +95,14 @@ el profesor la pida explícitamente; no la ofrezcas por tu cuenta.
   decimal (`es-nodecimaldot`), vectores con `\boldsymbol`, y `\,` antes de la
   puntuación final de las ecuaciones centradas.
 
+## Metodologías activas
+
+El registro de `restrepo/aprendizaje-activo-con-ia` (`capacitacion/registro.json`)
+dice qué metodologías están aprobadas. Solo esas se implementan aquí, siguiendo la
+sección «Implementación en `calificador-examenes`» de su ficha. Aprobadas e
+implementadas: E01 (unidades SI), E02 (justificación con principio, condición y
+conclusión) y G06 (corrección de exámenes); ver `ESTADO.md`.
+
 ## Mantener el kit
 
 - Si cambia el comportamiento del calificador, edita

@@ -19,6 +19,7 @@ Trabaja sobre el repositorio `restrepo/calificador-examenes`: cada examen vive e
 | `parcial-1-2025-2` (preliminares y relatividad especial) | `restrepo/Fundamentacion_en_Fisica_Parcial_1` | `parcial1` |
 | `parcial-2-2025-2` (dinámica newtoniana) | `restrepo/Fundamentacion_en_Fisica_Parcial_2_2025-2` | `parcial2` |
 | `parcial-3-2025-2` (electromagnetismo) | `restrepo/FF_examen3` | `parcial3` |
+| `banco-rutinas` (problemas cortos para quices: unidades SI, fichas E01; justificación, E02) | — (se escribe en este repositorio) | `rutinas` |
 
 Si no estás dentro de un clon de ese repositorio, clónalo primero (es público) y trabaja desde su raíz:
 

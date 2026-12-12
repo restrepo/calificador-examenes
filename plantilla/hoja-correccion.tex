@@ -1,0 +1,84 @@
+% =====================================================================
+% Hoja de corrección de un parcial (ficha G06 del registro de metodologías,
+% restrepo/aprendizaje-activo-con-ia, capacitacion/fichas/).
+%
+% El estudiante la llena después de recibir su calificación: una fila por
+% cada apartado en que perdió puntos, con el tipo de error, su corrección y
+% lo que hará distinto. Se entrega por el formulario del curso en el plazo
+% que fije el profesor; una corrección correcta y explicada con palabras
+% propias recupera una parte de los puntos perdidos.
+%
+% Para un examen concreto, cambie \examen y, si quiere, deje impresas las
+% filas con los identificadores de los apartados (1-a, 1-b...).
+% =====================================================================
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage[margin=2cm]{geometry}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+
+\pagestyle{empty}
+\newcommand{\examen}{Parcial N}
+\newcommand{\curso}{Fundamentación en Física (302133)}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\large\bfseries Hoja de corrección · \examen}\\[2pt]
+  \curso
+\end{center}
+
+\noindent Nombre:\ \hrulefill\quad Identificación:\ \rule{4cm}{0.4pt}
+
+\medskip
+\noindent\textbf{Cómo llenarla.}
+\begin{enumerate}[nosep, leftmargin=*]
+  \item Una fila por cada apartado en que perdió puntos (use la retroalimentación del calificador).
+  \item Tipo de error: \emph{concepto}, \emph{planteamiento}, \emph{unidades}, \emph{aritmética},
+        \emph{no terminó}, \emph{no justificó} o \emph{en blanco}.
+  \item Escriba la corrección completa al respaldo o en hojas aparte, con el número del apartado.
+        Si es una justificación, escriba el principio, la condición en que aplica y la conclusión.
+  \item En «Qué haré distinto», una acción concreta para el próximo parcial (por ejemplo, «paso
+        los datos al SI antes de sustituir»).
+\end{enumerate}
+
+\medskip
+\renewcommand{\arraystretch}{2.2}
+\noindent\begin{tabular}{@{}L{2.1cm} L{1.9cm} L{3.2cm} L{7.6cm}@{}}
+  \toprule
+  \textbf{Apartado} & \textbf{Puntos perdidos} & \textbf{Tipo de error} & \textbf{Qué haré distinto} \\
+  \midrule
+   & & & \\
+  \midrule
+   & & & \\
+  \midrule
+   & & & \\
+  \midrule
+   & & & \\
+  \midrule
+   & & & \\
+  \midrule
+   & & & \\
+  \midrule
+   & & & \\
+  \midrule
+   & & & \\
+  \bottomrule
+\end{tabular}
+
+\medskip
+\noindent\textbf{Los dos errores que más se repiten en mi examen y cómo los voy a evitar:}
+
+\vspace{3.5cm}
+
+\noindent\small Si usa el calificador en modo estudiante, el asistente le arma la tabla con los tipos de
+error, pero la corrección y la columna «Qué haré distinto» las escribe usted.
+
+\end{document}

@@ -1,6 +1,6 @@
 # Estado del trabajo (para retomar en una sesión nueva)
 
-Última actualización: 28 de noviembre de 2026. Léelo al empezar, después de
+Última actualización: 12 de diciembre de 2026. Léelo al empezar, después de
 `CLAUDE.md`, y actualízalo al terminar algo importante. **No pongas aquí datos de
 estudiantes** (nombres, correos, identificaciones, notas): el repositorio es público.
 
@@ -13,6 +13,7 @@ estudiantes** (nombres, correos, identificaciones, notas): el repositorio es pú
 | `restrepo/Fundamentacion_en_Fisica_Parcial_2_2025-2` | Parcial 2 (dinámica newtoniana), xsim, `parcial2`. |
 | `restrepo/FF_examen3` | Parcial 3 (electromagnetismo), xsim, `parcial3`. |
 | `restrepo/exam_template` | Plantilla de examen en xsim; es el proyecto de Overleaf «Plantilla de examen (xsim)». Igual a `plantilla/examen.tex`. |
+| `restrepo/aprendizaje-activo-con-ia` | Presentación y capacitación en metodologías activas; su `capacitacion/registro.json` dice qué metodologías están aprobadas. |
 | `restrepo/fundamentacion_en_fisica` | Lecciones interactivas (GitHub Pages) y copia de respaldo de la skill `calificador-parcial` en `claude-kit/skills/`. |
 | `restrepo/Derivaci-n-de-las-transformaciones-de-Lorentz` | Notas de clase (`main.tex`, sincronizado con Overleaf). |
 
@@ -51,6 +52,11 @@ las fotos del formulario y corre `calificaciones.py`.
 - Los exámenes se reciben con el formulario de Google del curso:
   https://bit.ly/fundamentacionenfisica20 (las fotos quedan en Drive).
 - Los correos al curso van en CCO con la skill `correo-estudiantes-curso`.
+
+- **Registro de metodologías** (`restrepo/aprendizaje-activo-con-ia`, `capacitacion/registro.json`): solo se implementan las aprobadas. Aprobadas el 12 de diciembre de 2026 (Diego Restrepo, alcance general) e implementadas aquí:
+  - E01, rutina de unidades SI: recuadro de indicaciones en `plantilla/examen.tex` (`\indicacionestrue`), criterio en el calificador y problemas en `examenes/banco-rutinas/`.
+  - E02, justificación con principio, condición y conclusión: recuadro de indicaciones, criterio en el calificador y problemas `just-*` en `banco-rutinas`.
+  - G06, corrección de exámenes: tipo de error por apartado en el calificador (`[tipo]` en las notas de la sección 7), hoja de corrección en las instrucciones del modo estudiante y `plantilla/hoja-correccion.tex`.
 
 ## Pendiente
 

@@ -83,12 +83,26 @@
 \newif\ifsoluciones
 \solucionesfalse   % \solucionestrue: solucionario (también muestra lo que va en \phantom)
 \ifsoluciones\xsimsetup{solution/print=true}\renewcommand{\phantom}[1]{#1}\fi
+\newif\ifindicaciones
+\indicacionestrue   % \indicacionesfalse: sin el recuadro de indicaciones (fichas E01 y E02 del registro de metodologías)
 % === fin selección ===
 
 \begin{document}
 
 \vspace*{-2cm}
 Nombre:$\underline{\hspace{8.5cm}}$ Identificación: \hrulefill
+
+\ifindicaciones
+\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Indicaciones.}
+\begin{itemize}[nosep, leftmargin=*]
+  \item Pase cada dato al SI antes de sustituir, con el prefijo escrito como potencia de diez: \mbox{$\qty{2.0}{\micro\coulomb} = \qty{2.0e-6}{\coulomb}$}.
+  \item Justifique las respuestas con el principio que usa, la condición en que aplica y la conclusión.
+  \item Las unidades se exigen solo en la respuesta final de cada apartado.
+  \item Escriba en el frente de las hojas; si continúa en otra página, escriba «continúa en la página N» y fotografíe todas las caras que usó.
+\end{itemize}}}
+\fi
 
 \quad
 
