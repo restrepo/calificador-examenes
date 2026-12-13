@@ -57,6 +57,8 @@ las fotos del formulario y corre `calificaciones.py`.
   - E01, rutina de unidades SI: recuadro de indicaciones en `plantilla/examen.tex` (`\indicacionestrue`), criterio en el calificador y problemas en `examenes/banco-rutinas/`.
   - E02, justificación con principio, condición y conclusión: recuadro de indicaciones, criterio en el calificador y problemas `just-*` en `banco-rutinas`.
   - G06, corrección de exámenes: tipo de error por apartado en el calificador (`[tipo]` en las notas de la sección 7), hoja de corrección en las instrucciones del modo estudiante y `plantilla/hoja-correccion.tex`.
+- Modo estudiante (12 de diciembre de 2026): las instrucciones ya no cierran con «quedo disponible para sus preguntas». El asistente invita a corregir juntos el examen desde el primer error, con una pregunta concreta, y acepta la corrección si la solución queda completa y sin errores (unidades, SI, aritmética, signos), sin exigir redacción exacta. Modelo: la autoevaluación real de un estudiante del Parcial 3.
+- Modo profesor (12 de diciembre de 2026): «+ Agregar página» para respaldos y hojas adicionales (hasta 16). Si hay más fotos que el límite de imágenes por consulta de la cuenta (el del profesor parece ser 4), la página une hojas consecutivas lado a lado. Se puede calificar aunque falte una página impresa.
 
 ## Pendiente
 
