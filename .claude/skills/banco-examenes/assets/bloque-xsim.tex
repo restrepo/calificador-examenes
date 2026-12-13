@@ -14,6 +14,7 @@
 \usepackage{environ}
 \NewEnviron{comment}{}
 \DeclareExerciseProperty{nuevapagina}
+\DeclareExerciseProperty{minutos}   % minutos=15: tiempo sugerido, junto a los puntos (ficha E05)
 \newif\ifmostrarpuntos \mostrarpuntostrue   % \mostrarpuntosfalse: no imprime «(25 puntos)»
 % Título del problema en negrita, con punto final salvo que termine en ? o !
 \ExplSyntaxOn
@@ -32,11 +33,33 @@
   {\IfExercisePropertySetT{nuevapagina}{\clearpage}%
    \begin{enumerate}[start=\GetExerciseProperty{counter}]
    \item \cursosubtituloactual%
-   \ifmostrarpuntos\IfExercisePropertySetT{points}{\textit{(\GetExerciseProperty{points}~puntos)} }\fi
+   \ifmostrarpuntos\IfExercisePropertySetT{points}{\textit{(\GetExerciseProperty{points}~puntos%
+     \IfExercisePropertySetT{minutos}{, unos \GetExerciseProperty{minutos}~minutos})} }\fi
    \ignorespaces}
   {\end{enumerate}}
 \DeclareExerciseEnvironmentTemplate{parcial-sol}
   {\begin{enumerate}\item[]\textbf{Solución: }\ignorespaces}
   {\end{enumerate}\medskip}
 \xsimsetup{exercise/template = parcial, solution/template = parcial-sol}
+% Solución parcial para talleres (ficha G03): dentro de solution, lo que va en
+% \begin{calculos}...\end{calculos} se deja en blanco con \solucionparcialtrue;
+% \begin{planteamiento}...\end{planteamiento} se imprime siempre.
+\newif\ifsolucionparcial
+\NewEnviron{planteamiento}{\par\noindent\textit{Planteamiento.} \BODY\par}
+\NewEnviron{calculos}{\ifsolucionparcial\par\noindent\textit{Complete los cálculos.}\par\vspace{3cm}\else\BODY\fi}
+% Examen en dos fases (ficha G07): los problemas con la etiqueta fase2, además de la
+% del examen (tags={parcial3,fase2}), se reimprimen en la hoja de la fase grupal
+% con \fasegrupaltrue y \hojafasegrupal antes de \end{document}.
+\newif\iffasegrupal
+\DeclareExerciseCollection[tags=fase2]{fase2}
+\newcommand{\hojafasegrupal}{%
+  \clearpage\begingroup\mostrarpuntosfalse
+  \begin{center}\large\bfseries Fase 2 · En grupo\end{center}
+  Integrantes: \hrulefill\par\medskip\hrulefill\par\medskip
+  \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+    Resuelvan de nuevo en grupo estos problemas del examen: discutan antes de escribir y entreguen una sola hoja.
+    La nota final es la mayor entre la individual y el 85\,\% de la individual más el 15\,\% de la grupal: la fase grupal no baja la nota.}}
+  \par\medskip
+  \printcollection{fase2}%
+  \endgroup}
 % --- fin xsim ---

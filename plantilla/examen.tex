@@ -28,6 +28,7 @@
 \usepackage{enumitem}
 \usepackage{sectsty}
 \usepackage{tikz}
+\usepackage{booktabs}   % tablas de interacciones (ficha E04)
 \usetikzlibrary{babel, patterns}
 
 % soluciones y banco de problemas
@@ -52,6 +53,7 @@
 \usepackage{environ}
 \NewEnviron{comment}{}
 \DeclareExerciseProperty{nuevapagina}
+\DeclareExerciseProperty{minutos}   % minutos=15: tiempo sugerido, junto a los puntos (ficha E05)
 \newif\ifmostrarpuntos \mostrarpuntostrue   % \mostrarpuntosfalse: no imprime «(25 puntos)»
 % Título del problema en negrita, con punto final salvo que termine en ? o !
 \ExplSyntaxOn
@@ -70,13 +72,35 @@
   {\IfExercisePropertySetT{nuevapagina}{\clearpage}%
    \begin{enumerate}[start=\GetExerciseProperty{counter}]
    \item \cursosubtituloactual%
-   \ifmostrarpuntos\IfExercisePropertySetT{points}{\textit{(\GetExerciseProperty{points}~puntos)} }\fi
+   \ifmostrarpuntos\IfExercisePropertySetT{points}{\textit{(\GetExerciseProperty{points}~puntos%
+     \IfExercisePropertySetT{minutos}{, unos \GetExerciseProperty{minutos}~minutos})} }\fi
    \ignorespaces}
   {\end{enumerate}}
 \DeclareExerciseEnvironmentTemplate{parcial-sol}
   {\begin{enumerate}\item[]\textbf{Solución: }\ignorespaces}
   {\end{enumerate}\medskip}
 \xsimsetup{exercise/template = parcial, solution/template = parcial-sol}
+% Solución parcial para talleres (ficha G03): dentro de solution, lo que va en
+% \begin{calculos}...\end{calculos} se deja en blanco con \solucionparcialtrue;
+% \begin{planteamiento}...\end{planteamiento} se imprime siempre.
+\newif\ifsolucionparcial
+\NewEnviron{planteamiento}{\par\noindent\textit{Planteamiento.} \BODY\par}
+\NewEnviron{calculos}{\ifsolucionparcial\par\noindent\textit{Complete los cálculos.}\par\vspace{3cm}\else\BODY\fi}
+% Examen en dos fases (ficha G07): los problemas con la etiqueta fase2, además de la
+% del examen (tags={parcial3,fase2}), se reimprimen en la hoja de la fase grupal
+% con \fasegrupaltrue y \hojafasegrupal antes de \end{document}.
+\newif\iffasegrupal
+\DeclareExerciseCollection[tags=fase2]{fase2}
+\newcommand{\hojafasegrupal}{%
+  \clearpage\begingroup\mostrarpuntosfalse
+  \begin{center}\large\bfseries Fase 2 · En grupo\end{center}
+  Integrantes: \hrulefill\par\medskip\hrulefill\par\medskip
+  \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+    Resuelvan de nuevo en grupo estos problemas del examen: discutan antes de escribir y entreguen una sola hoja.
+    La nota final es la mayor entre la individual y el 85\,\% de la individual más el 15\,\% de la grupal: la fase grupal no baja la nota.}}
+  \par\medskip
+  \printcollection{fase2}%
+  \endgroup}
 % --- fin xsim ---
 % === Selección del examen (cambie solo estas líneas) ===
 \xsimsetup{tags={examen}}   % se imprimen solo los problemas con esta etiqueta
@@ -85,6 +109,12 @@
 \ifsoluciones\xsimsetup{solution/print=true}\renewcommand{\phantom}[1]{#1}\fi
 \newif\ifindicaciones
 \indicacionestrue   % \indicacionesfalse: sin el recuadro de indicaciones (fichas E01 y E02 del registro de metodologías)
+\newif\ifacumulativo
+\acumulativotrue   % \acumulativofalse: sin la línea de examen acumulativo (ficha G02)
+\newif\ifestrategia
+\estrategiatrue   % \estrategiafalse: sin el recuadro de estrategia y entrega (ficha E05)
+\fasegrupalfalse   % \fasegrupaltrue: agrega la hoja de la fase en grupo con los problemas tags={...,fase2} (ficha G07)
+\solucionparcialfalse   % \solucionparcialtrue: con \solucionestrue, deja en blanco los cálculos (taller, ficha G03)
 % === fin selección ===
 
 \begin{document}
@@ -101,6 +131,24 @@ Nombre:$\underline{\hspace{8.5cm}}$ Identificación: \hrulefill
   \item Justifique las respuestas con el principio que usa, la condición en que aplica y la conclusión.
   \item Las unidades se exigen solo en la respuesta final de cada apartado.
   \item Escriba en el frente de las hojas; si continúa en otra página, escriba «continúa en la página N» y fotografíe todas las caras que usó.
+  \item Antes de usar una ley general, identifique los cuerpos: qué cuerpo hace la fuerza, sobre cuál y en qué dirección.
+  \item Cierre cada respuesta numérica con una frase: qué significa el valor y si su orden de magnitud es razonable.
+\end{itemize}
+\smallskip
+\textbf{Cómo se califica cada apartado.} Planteamiento con el principio correcto: la mayor parte del puntaje. Cálculo: sustitución en el SI y resultado. Cierre: unidades en la respuesta final y la frase que la interpreta.
+\ifacumulativo\par\smallskip
+\textbf{Examen acumulativo:} incluye temas de los capítulos anteriores.\fi}}
+\fi
+
+\ifestrategia
+\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Estrategia y entrega.}
+\begin{itemize}[nosep, leftmargin=*]
+  \item Lea todos los problemas antes de empezar y comience por el que mejor domina.
+  \item Junto a los puntos de cada problema va el tiempo sugerido: si lo pasa, deje el planteamiento y siga.
+  \item Reserve los últimos 10 minutos para revisar unidades y cierres.
+  \item Al terminar, fotografíe todas las páginas que usó, en orden, y súbalas completas.
 \end{itemize}}}
 \fi
 
@@ -108,7 +156,7 @@ Nombre:$\underline{\hspace{8.5cm}}$ Identificación: \hrulefill
 
 % ===== Problemas: se imprimen los que tienen la etiqueta de \xsimsetup{tags={...}} =====
 
-\begin{exercise}[ID=caida, subtitle={Caída libre}, tags={examen}, points=50]
+\begin{exercise}[ID=caida, subtitle={Caída libre}, tags={examen,fase2}, points=50, minutos=25]
 Una piedra se suelta desde el reposo a una altura $h=\qty{20}{\m}$. Despreciando la fricción con el aire:
 \begin{enumerate}
     \item Calcule la rapidez con que llega al suelo. Tome $g=\qty{9.8}{\m/\s^2}$.
@@ -119,17 +167,24 @@ Una piedra se suelta desde el reposo a una altura $h=\qty{20}{\m}$. Despreciando
 \end{exercise}
 \begin{solution}
 \begin{enumerate}
-    \item Por conservación de la energía mecánica,
+    \item
+    \begin{planteamiento}
+    (1) Sistema: piedra y Tierra; sin fricción, la energía mecánica se conserva.
+    (2) Estado inicial: reposo a la altura $h$; estado final: justo antes del suelo.
+    (3) Ecuación: $\cancel{m}gh = \tfrac{1}{2}\cancel{m}v^2 \Rightarrow v=\sqrt{2gh}$.
+    \end{planteamiento}
+    \begin{calculos}
+    (4) Sustitución en el SI:
     \begin{align}
-        \cancel{m}gh = \frac{1}{2}\cancel{m}v^2
-        \;\Longrightarrow\;
-        v = \sqrt{2gh} = \sqrt{2\times 9.8\times 20}\,\unit{\m/\s} \approx \qty{19.8}{\m/\s}\,.
+        v = \sqrt{2\times 9.8\times 20}\,\unit{\m/\s} \approx \qty{19.8}{\m/\s}\,.
     \end{align}
+    (5) Cierre: unos $\qty{70}{\kilo\m/\hour}$, razonable para una caída de un edificio de seis pisos.
+    \end{calculos}
     \item No: la masa se cancela en los dos lados de la ecuación.
 \end{enumerate}
 \end{solution}
 
-\begin{exercise}[ID=choque, subtitle={Acción y reacción}, tags={examen}, points=50]
+\begin{exercise}[ID=choque, subtitle={Acción y reacción}, tags={examen}, points=50, minutos=15]
 Un carro pequeño choca de frente contra un camión pesado. Durante el choque, ¿cuál de los siguientes enunciados es correcto?
 \begin{enumerate}
     \item La fuerza del camión sobre el carro es mayor que la del carro sobre el camión.
@@ -144,6 +199,17 @@ Un carro pequeño choca de frente contra un camión pesado. Durante el choque, �
 \end{exercise}
 \begin{solution}
 c). Por acción y reacción, las fuerzas que se hacen dos cuerpos son iguales en magnitud y opuestas, sin importar sus masas ni sus velocidades.
+
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Fuerza & Quién la hace & Sobre quién & Dirección & Magnitud \\
+\midrule
+$\vec F_{\mathrm{camión\to carro}}$ & camión & carro & hacia atrás del carro & $F$ \\
+$\vec F_{\mathrm{carro\to camión}}$ & carro & camión & hacia atrás del camión & $F$ \\
+\bottomrule
+\end{tabular}
+\end{center}
 \end{solution}
 
 % ===== Banco: problemas guardados que no van en este examen =====
@@ -157,5 +223,9 @@ Tomando como positivo el sentido de salida,
     F = \frac{\Delta p}{\Delta t} = \frac{(0.15)(40)-(0.15)(-40)}{\num{2e-3}}\,\unit{\N} = \qty{6000}{\N}\,.
 \end{align}
 \end{solution}
+
+% Fase en grupo (ficha G07): con \fasegrupaltrue se agrega una hoja con los
+% problemas que llevan también la etiqueta fase2.
+\iffasegrupal\hojafasegrupal\fi
 
 \end{document}

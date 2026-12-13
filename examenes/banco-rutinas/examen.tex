@@ -1,7 +1,9 @@
 % =====================================================================
 % Banco de problemas cortos de las rutinas del registro de metodologías:
-% E01 (unidades SI y potencias de diez) y E02 (justificación con principio,
-% condición y conclusión). Para quices semanales (ficha G01) con banco-examenes.
+% E01 (unidades SI y potencias de diez), E02 (justificación con principio,
+% condición y conclusión), E04 (tabla de interacciones), E06 (razonamiento de
+% escala) y G03 (solución por pasos justificados). Para quices semanales
+% (ficha G01) y talleres con banco-examenes.
 % Copia de plantilla/examen.tex; los problemas llevan tags={rutinas}.
 %
 % (Plantilla de examen en formato xsim: banco de problemas y soluciones.)
@@ -33,6 +35,7 @@
 \usepackage{enumitem}
 \usepackage{sectsty}
 \usepackage{tikz}
+\usepackage{booktabs}
 \usetikzlibrary{babel, patterns}
 
 % soluciones y banco de problemas
@@ -57,6 +60,7 @@
 \usepackage{environ}
 \NewEnviron{comment}{}
 \DeclareExerciseProperty{nuevapagina}
+\DeclareExerciseProperty{minutos}   % minutos=15: tiempo sugerido, junto a los puntos (ficha E05)
 \newif\ifmostrarpuntos \mostrarpuntostrue   % \mostrarpuntosfalse: no imprime «(25 puntos)»
 % Título del problema en negrita, con punto final salvo que termine en ? o !
 \ExplSyntaxOn
@@ -75,13 +79,35 @@
   {\IfExercisePropertySetT{nuevapagina}{\clearpage}%
    \begin{enumerate}[start=\GetExerciseProperty{counter}]
    \item \cursosubtituloactual%
-   \ifmostrarpuntos\IfExercisePropertySetT{points}{\textit{(\GetExerciseProperty{points}~puntos)} }\fi
+   \ifmostrarpuntos\IfExercisePropertySetT{points}{\textit{(\GetExerciseProperty{points}~puntos%
+     \IfExercisePropertySetT{minutos}{, unos \GetExerciseProperty{minutos}~minutos})} }\fi
    \ignorespaces}
   {\end{enumerate}}
 \DeclareExerciseEnvironmentTemplate{parcial-sol}
   {\begin{enumerate}\item[]\textbf{Solución: }\ignorespaces}
   {\end{enumerate}\medskip}
 \xsimsetup{exercise/template = parcial, solution/template = parcial-sol}
+% Solución parcial para talleres (ficha G03): dentro de solution, lo que va en
+% \begin{calculos}...\end{calculos} se deja en blanco con \solucionparcialtrue;
+% \begin{planteamiento}...\end{planteamiento} se imprime siempre.
+\newif\ifsolucionparcial
+\NewEnviron{planteamiento}{\par\noindent\textit{Planteamiento.} \BODY\par}
+\NewEnviron{calculos}{\ifsolucionparcial\par\noindent\textit{Complete los cálculos.}\par\vspace{3cm}\else\BODY\fi}
+% Examen en dos fases (ficha G07): los problemas con la etiqueta fase2, además de la
+% del examen (tags={parcial3,fase2}), se reimprimen en la hoja de la fase grupal
+% con \fasegrupaltrue y \hojafasegrupal antes de \end{document}.
+\newif\iffasegrupal
+\DeclareExerciseCollection[tags=fase2]{fase2}
+\newcommand{\hojafasegrupal}{%
+  \clearpage\begingroup\mostrarpuntosfalse
+  \begin{center}\large\bfseries Fase 2 · En grupo\end{center}
+  Integrantes: \hrulefill\par\medskip\hrulefill\par\medskip
+  \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+    Resuelvan de nuevo en grupo estos problemas del examen: discutan antes de escribir y entreguen una sola hoja.
+    La nota final es la mayor entre la individual y el 85\,\% de la individual más el 15\,\% de la grupal: la fase grupal no baja la nota.}}
+  \par\medskip
+  \printcollection{fase2}%
+  \endgroup}
 % --- fin xsim ---
 % === Selección del examen (cambie solo estas líneas) ===
 \xsimsetup{tags={rutinas}}   % se imprimen solo los problemas con esta etiqueta
@@ -189,4 +215,72 @@ Dos bloques de masas distintas se sueltan desde la misma altura y bajan por la m
 \emph{Conclusión:} $mgh=\tfrac{1}{2}mv^{2}$ da $v=\sqrt{2gh}$: llegan con la misma rapidez porque la masa se cancela. En el campo eléctrico no se cancela, porque la fuerza es $qE$ y no $mg$.
 \end{solution}
 
+% ===== E04 · Tabla de interacciones antes de la ley general =====
+
+\begin{exercise}[ID=inter-satelite, subtitle={¿Quién empuja a quién? Satélite y Tierra}, tags={rutinas}, points=10, minutos=10]
+Un satélite de $\qty{500}{\kilo\g}$ gira alrededor de la Tierra a $\qty{7000}{\kilo\m}$ de su centro.
+\begin{enumerate}
+  \item Antes de calcular, complete la tabla con las dos fuerzas gravitacionales del sistema.
+  \item Calcule la magnitud de la fuerza que la Tierra hace sobre el satélite, con $G=\qty{6.67e-11}{\N\m^2/\kilo\g^2}$ y $M_T=\qty{5.97e24}{\kilo\g}$.
+  \item ¿Qué fuerza hace el satélite sobre la Tierra? Justifique.
+\end{enumerate}
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Fuerza & Quién la hace & Sobre quién & Dirección & Magnitud \\
+\midrule
+\phantom{$\vec F_{\mathrm{T\to s}}$} & \phantom{Tierra} & \phantom{satélite} & \phantom{hacia la Tierra} & \phantom{$F$} \\[1ex]
+\phantom{$\vec F_{\mathrm{s\to T}}$} & \phantom{satélite} & \phantom{Tierra} & \phantom{hacia el satélite} & \phantom{$F$} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{3cm}
+\end{exercise}
+\begin{solution}
+$\vec F_{\mathrm{T\to s}}$ la hace la Tierra sobre el satélite, hacia el centro de la Tierra; $\vec F_{\mathrm{s\to T}}$ la hace el satélite sobre la Tierra, hacia el satélite. Las dos tienen la misma magnitud,
+\begin{equation*}
+  F = \frac{GM_Tm}{r^2} = \frac{(\num{6.67e-11})(\num{5.97e24})(500)}{(\num{7.0e6})^2}\,\unit{\N} \approx \qty{4.1e3}{\N}\,.
+\end{equation*}
+Por acción y reacción, el satélite hace sobre la Tierra una fuerza de $\qty{4.1e3}{\N}$ dirigida hacia el satélite; la Tierra casi no se acelera porque su masa es enorme.
+\end{solution}
+
+% ===== E06 · Razonamiento de escala =====
+
+\begin{exercise}[ID=escala-coulomb, subtitle={¿Qué pasa si se duplica la distancia?}, tags={rutinas}, points=10, minutos=8]
+Dos cargas puntuales se atraen con una fuerza $F_0$. Sin calcular números:
+\begin{enumerate}
+  \item Si la distancia entre ellas se duplica, ¿por qué factor cambia la fuerza?
+  \item Si además una de las cargas se triplica, ¿cuál es la nueva fuerza en términos de $F_0$?
+\end{enumerate}
+Use la expresión simbólica y concluya el factor con una razón.
+
+\vspace{3cm}
+\end{exercise}
+\begin{solution}
+Con $F=k\,q_1q_2/r^2$, la razón entre la fuerza nueva y la inicial es
+\begin{equation*}
+  \frac{F}{F_0} = \frac{q_1'}{q_1}\left(\frac{r}{r'}\right)^{2}.
+\end{equation*}
+a) Con $r'=2r$: $F/F_0=(1/2)^2=1/4$; la fuerza se divide por 4.
+b) Con $q_1'=3q_1$ y $r'=2r$: $F/F_0=3\times\tfrac14=\tfrac34$, así que $F=\tfrac34F_0$.
+\end{solution}
+
+% ===== G03 · Solución por pasos justificados (ejemplo resuelto y gemelo) =====
+
+\begin{exercise}[ID=pasos-rampa, subtitle={Rapidez al pie de una rampa, por pasos}, tags={rutinas}, points=10, minutos=12]
+Un bloque de $\qty{2.0}{\kilo\g}$ se suelta desde el reposo en lo alto de una rampa sin fricción de $\qty{1.5}{\m}$ de altura. Calcule su rapidez al pie de la rampa, escribiendo cada paso con su justificación: sistema, principio y condición, estados inicial y final, ecuación, sustitución en el SI y cierre.
+
+\vspace{4cm}
+\end{exercise}
+\begin{solution}
+\begin{planteamiento}
+(1) Sistema: bloque y Tierra. (2) Principio y condición: la energía mecánica se conserva porque no hay fricción y la normal no hace trabajo. (3) Estados: inicial en reposo a $h=\qty{1.5}{\m}$; final al pie, con $h=0$. (4) Ecuación: $mgh=\tfrac12mv^2\Rightarrow v=\sqrt{2gh}$.
+\end{planteamiento}
+\begin{calculos}
+(5) Sustitución: $v=\sqrt{2(9.8)(1.5)}\,\unit{\m/\s}\approx\qty{5.4}{\m/\s}$.
+(6) Cierre: unos $\qty{20}{\kilo\m/\hour}$, la rapidez de una bicicleta; no depende de la masa de $\qty{2.0}{\kilo\g}$, que se cancela.
+\end{calculos}
+\end{solution}
+
 \end{document}
+

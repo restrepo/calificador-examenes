@@ -13,6 +13,10 @@ Subcomandos:
   armar     --ids "a,b|c|d" -o nuevo.tex        examen nuevo con los problemas elegidos;
             [--soluciones] [--puntos a=20,...]  "|" separa páginas. Compila a PDF.
             [--etiqueta parcial-4] [--fuentes EXAMEN.tex ...]
+            [--minutos a=15,...]                tiempo sugerido junto a los puntos (ficha E05)
+            [--solucion-parcial]                con --soluciones: taller con planteamiento y
+                                                cálculos en blanco (ficha G03)
+            [--fase2 "a,b"]                     hoja de la fase en grupo con esos problemas (G07)
   convertir VIEJO.tex NUEVO.tex --etiqueta T    pasa un examen con \\item\\label{item:...}
             [--puntos a=25,...]                 y comment/solution al formato xsim
 
@@ -40,12 +44,14 @@ def raiz_repo():
     return None
 
 
-def seleccion(etiqueta, soluciones=False):
+def seleccion(etiqueta, soluciones=False, parcial=False, fase2=False):
     return f"""{SEL_INI} (cambie solo estas líneas) ===
 \\xsimsetup{{tags={{{etiqueta}}}}}   % se imprimen solo los problemas con esta etiqueta
 \\newif\\ifsoluciones
 \\soluciones{'true' if soluciones else 'false'}   % \\solucionestrue: solucionario (también muestra lo que va en \\phantom)
 \\ifsoluciones\\xsimsetup{{solution/print=true}}\\renewcommand{{\\phantom}}[1]{{#1}}\\fi
+\\solucionparcial{'true' if parcial else 'false'}   % \\solucionparcialtrue: con \\solucionestrue, deja en blanco los cálculos (taller, ficha G03)
+\\fasegrupal{'true' if fase2 else 'false'}   % \\fasegrupaltrue: hoja de la fase en grupo con los problemas tags={{...,fase2}} (ficha G07)
 {SEL_FIN}
 """
 
@@ -78,7 +84,7 @@ def leer_opciones(s):
 
 
 def escribir_opciones(d):
-    orden = ['ID', 'subtitle', 'tags', 'points', 'nuevapagina']
+    orden = ['ID', 'subtitle', 'tags', 'points', 'minutos', 'nuevapagina']
     ks = [k for k in orden if k in d] + [k for k in d if k not in orden]
     out = []
     for k in ks:
@@ -274,6 +280,8 @@ def cmd_armar(a):
     for p in ps:
         por_id.setdefault(p['id'], []).append(p)
     puntos = dict(x.split('=') for x in a.puntos.split(',')) if a.puntos else {}
+    minutos = dict(x.split('=') for x in a.minutos.split(',')) if a.minutos else {}
+    fase2 = {x.strip() for x in a.fase2.split(',') if x.strip()} if a.fase2 else set()
     elegidos = []
     for k, pagina in enumerate(a.ids.split('|')):
         for j, nombre in enumerate(x.strip() for x in pagina.split(',') if x.strip()):
@@ -290,6 +298,10 @@ def cmd_armar(a):
             op['tags'] = a.etiqueta
             if nombre in puntos or p['id'] in puntos:
                 op['points'] = puntos.get(nombre, puntos.get(p['id']))
+            if nombre in minutos or p['id'] in minutos:
+                op['minutos'] = minutos.get(nombre, minutos.get(p['id']))
+            if nombre in fase2 or p['id'] in fase2:
+                op['tags'] = a.etiqueta + ',fase2'
             if k > 0 and j == 0:
                 op['nuevapagina'] = 'true'
             elegidos.append((p, op))
@@ -298,8 +310,10 @@ def cmd_armar(a):
     if a.titulo:
         enc = f'\\begin{{center}}\\large\\bfseries {a.titulo}\\end{{center}}\n' + enc.replace('\\vspace*{-2cm}\n', '')
     total = sum(float(op['points']) for _, op in elegidos if op.get('points'))
-    doc = (pre + BLOQUE + seleccion(a.etiqueta, a.soluciones) + '\\begin{document}\n\n' + enc + '\n'
-           + '\n'.join(bloque(p, op) for p, op in elegidos) + '\n\\end{document}\n')
+    doc = (pre + BLOQUE + seleccion(a.etiqueta, a.soluciones, a.solucion_parcial, bool(fase2))
+           + '\\begin{document}\n\n' + enc + '\n'
+           + '\n'.join(bloque(p, op) for p, op in elegidos)
+           + ('\n\\iffasegrupal\\hojafasegrupal\\fi\n' if fase2 else '') + '\n\\end{document}\n')
     Path(a.o).write_text(doc, encoding='utf-8')
     print(f'escrito {a.o}: {len(elegidos)} problemas'
           + (f', {total:g} puntos' if total else '') + (', con soluciones' if a.soluciones else ''))
@@ -383,7 +397,8 @@ def main():
     s = sub.add_parser('armar'); s.add_argument('--ids', required=True); s.add_argument('-o', default='examen-nuevo.tex')
     s.add_argument('--fuentes', nargs='*', default=[]); s.add_argument('--soluciones', action='store_true')
     s.add_argument('--puntos'); s.add_argument('--etiqueta', default='examen'); s.add_argument('--titulo')
-    s.add_argument('--no-compilar', action='store_true'); s.set_defaults(f=cmd_armar)
+    s.add_argument('--minutos'); s.add_argument('--solucion-parcial', action='store_true')
+    s.add_argument('--fase2'); s.add_argument('--no-compilar', action='store_true'); s.set_defaults(f=cmd_armar)
     s = sub.add_parser('convertir'); s.add_argument('viejo'); s.add_argument('nuevo')
     s.add_argument('--etiqueta', required=True); s.add_argument('--puntos'); s.set_defaults(f=cmd_convertir)
     a = ap.parse_args()

@@ -100,8 +100,8 @@ el profesor la pida explícitamente; no la ofrezcas por tu cuenta.
 El registro de `restrepo/aprendizaje-activo-con-ia` (`capacitacion/registro.json`)
 dice qué metodologías están aprobadas. Solo esas se implementan aquí, siguiendo la
 sección «Implementación en `calificador-examenes`» de su ficha. Aprobadas e
-implementadas: E01 (unidades SI), E02 (justificación con principio, condición y
-conclusión) y G06 (corrección de exámenes); ver `ESTADO.md`.
+implementadas: E01 a E06 y G01 a G03 y G06 a G09 (las de examen); G04 y G05 son
+de las lecciones. Detalle de cada una en `ESTADO.md`.
 
 ## Mantener el kit
 
